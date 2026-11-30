@@ -1,5 +1,6 @@
+
 """
-MOTOR DO MAIOR PREFIXO (maximal munch)  -  RESPONSÁVEL: INTEGRANTE 3
+MOTOR DO MAIOR PREFIXO (maximal munch)  -  RESPONSÁVEL: INTEGRANTE 3 - Daniela
 
 Lê UM lexema a partir de uma posição da linha, rodando o AFD.
 Quem chama este módulo é o analisador.py (Integrante 4), que cuida de
@@ -17,26 +18,53 @@ def emitir_token(categoria_token, lexema, caminho):
 
 def ler_lexema(linha, inicio):
     """
-    TODO (Integrante 3) - RF03
+    Implementação da regra do maior prefixo (RF03).
 
     Entrada:
       linha  : string da linha inteira
       inicio : índice (a partir de 0) do primeiro caractere do lexema.
                Garantia do analisador: linha[inicio] NÃO é espaço.
 
-    O que fazer:
-      - começar em q0 e ir aplicando delta(estado, linha[i]);
-      - parar quando delta devolver ERRO (ou a linha acabar);
-      - guardar o ÚLTIMO estado final visitado, o índice onde ele ocorreu
-        e o caminho de estados até ele (RF05);
-      - ao parar, se houve estado final: devolver
-            emitir_token(categoria(ultimo_final), lexema, caminho_ate_ele)
-        onde lexema = linha[inicio:fim];
-      - se não houve nenhum estado final: devolver None.
+    Retorno: tupla do token OU None (nenhum prefixo válido: erro léxico).
 
-    Retorno: tupla do token  OU  None (nenhum prefixo válido: erro léxico).
-
-    Casos que precisam funcionar: senao2, 12abc, a===b, >=, a!b, se1.
-    NÃO tratar espaços nem erros aqui: isso é do analisador.py.
+    NÃO trata espaços nem erros: isso é do analisador.py.
     """
-    return None
+
+    estado = INICIAL
+    caminho = [estado]
+
+    ultimo_final = None
+    fim = inicio
+    caminho_final = []
+
+    i = inicio
+
+    # Percorre a entrada aplicando as transições do AFD
+    while i < len(linha):
+        proximo = delta(estado, linha[i])
+
+        if proximo == ERRO:
+            break
+
+        estado = proximo
+        caminho.append(estado)
+        i += 1
+
+        # Guarda o último estado final alcançado
+        if eh_final(estado):
+            ultimo_final = estado
+            fim = i
+            caminho_final = caminho.copy()
+
+    # Nenhum prefixo válido encontrado
+    if ultimo_final is None:
+        return None
+
+    # Reconhece o maior prefixo válido
+    lexema = linha[inicio:fim]
+
+    return emitir_token(
+        categoria(ultimo_final),
+        lexema,
+        caminho_final
+    )
