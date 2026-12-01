@@ -1,0 +1,1 @@
+ID(soma) OP(+) → erro léxico: caractere 'T' na posição 8

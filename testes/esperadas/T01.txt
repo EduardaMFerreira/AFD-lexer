@@ -1,0 +1,1 @@
+RESERVADA(se) DELIM(() ID(x1) OP(>=) NUM(10) DELIM()) DELIM({) RESERVADA(retorne) ID(x1) DELIM(;) DELIM(})

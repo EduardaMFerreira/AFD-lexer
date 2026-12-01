@@ -1,0 +1,1 @@
+RESERVADA(enquanto) DELIM(() ID(a) OP(<) ID(b) DELIM()) ID(a) OP(=) ID(a) OP(+) NUM(1) DELIM(;)

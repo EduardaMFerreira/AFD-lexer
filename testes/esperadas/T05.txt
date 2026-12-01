@@ -1,0 +1,1 @@
+ID(x) OP(=) NUM(3) → erro léxico: caractere '#' na posição 7

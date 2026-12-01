@@ -1,0 +1,1 @@
+RESERVADA(retorne) ID(x) → erro léxico: caractere '?' na posição 11
