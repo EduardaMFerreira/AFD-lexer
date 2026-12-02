@@ -1,10 +1,7 @@
 
 """
-MOTOR DO MAIOR PREFIXO (maximal munch)  -  RESPONSÁVEL: INTEGRANTE 3 - Daniela
-
-Lê UM lexema a partir de uma posição da linha, rodando o AFD.
-Quem chama este módulo é o analisador.py (Integrante 4), que cuida de
-espaços, repetição até o fim da linha e erros.
+MOTOR DO MAIOR PREFIXO (maximal munch)  -  Lê UM lexema a partir de uma posição da linha, rodando o AFD.
+Quem chama este módulo é o analisador.py, que cuida de espaços, repetição até o fim da linha e erros.
 """
 
 from afd import INICIAL, ERRO, delta, eh_final, categoria

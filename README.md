@@ -9,7 +9,7 @@ Linguagens Formais e Autômatos 2026.2 · Prof. Dr. Leonardo Angelo
 4. Maria Eduarda de Moura Ferreira
 5. Thaís Rainara Marques de Morais
 
-**Linguagem:** Python 3 (sem bibliotecas de expressão regular; sem `split`, `isalpha`, `isdigit` etc.)
+**Linguagem:** Python
 
 ## O que é
 Analisador léxico para uma mini-linguagem, baseado em um Autômato Finito Determinístico explícito (29 estados, 26 finais, estado poço `q_erro`). Reconhece cinco categorias: `RESERVADA` (se, senao, enquanto, retorne), `ID`, `NUM`, `OP` e `DELIM`, usando maior prefixo (maximal munch). Mostra o caminho de estados de cada token e informa erros léxicos com a posição (a partir de 1).
@@ -26,21 +26,25 @@ GRUPO_TEMA16/
 │   ├── analisador.py           # espaços, laço da linha, erros
 │   ├── saida.py                # caminho de estados e mensagens
 │   └── lexer.py                # monta o AFD e executa
-├── testes/
-│   ├── entradas/               # 5 obrigatórias + 20 do grupo (Integrante 5)
-│   └── executar_testes.py      # mostra esperado x obtido x bateu
+├── testes/                     # 5 obrigatórias + 20 do grupo
+│   ├── entradas/               
+│   └── executar_testes.py
 └── docs/
     ├── diagrama.png
-    ├── secao_definicao_formal.md          # Integrante 1 
-    ├── secao_especificacao_er.md          # Integrante 2
-    ├── secao_introducao_casos_criticos.md # Integrante 3
-    ├── secao_implementacao_limitacoes.md  # Integrante 4
-    ├── secao_testes_resultados.md         # Integrante 5
-    └── relatorio.pdf                      # montado no final (Integrante 5)
+    ├── secao_definicao_formal.md          
+    ├── secao_especificacao_er.md          
+    ├── secao_introducao_casos_criticos.md 
+    ├── secao_implementacao_limitacoes.md 
+    ├── secao_testes_resultados.md         
+    └── relatorio.pdf                      
 ```
 
 ## Como executar
 ```bash
+# realizar testes de avaliação
+python testes/executar_testes.py
+python testes/varredura_restricoes.py
+
 cd src
 
 # uma linha pela linha de comando

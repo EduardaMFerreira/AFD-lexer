@@ -1,9 +1,6 @@
 
 """
-OP e DELIM  -  RESPONSÁVEL: INTEGRANTE 3 - Daniela
-
-Preencher a tabela δ com as transições de operadores (1 e 2 caracteres)
-e delimitadores. Use SEMPRE adicionar(estado, simbolos, destino) de afd.py.
+OP e DELIM  -  Preencher a tabela δ com as transições de operadores (1 e 2 caracteres) e delimitadores.
 """
 
 from afd import adicionar

@@ -1,15 +1,11 @@
 """
-NÚCLEO DO AFD  -  RESPONSÁVEL: INTEGRANTE 1
-
-Aqui ficam as 5 partes do autômato M = (Q, Σ, δ, q0, F):
+NÚCLEO DO AFD  -  Aqui ficam as 5 partes do autômato M = (Q, Σ, δ, q0, F):
   Q  -> ESTADOS (29)
   Σ  -> ALFABETO
   δ  -> TRANSICOES + delta()
   q0 -> INICIAL
   F  -> FINAIS (26, com a categoria de cada um)
 e o estado poço ERRO.
-
-Os outros módulos IMPORTAM daqui. Ninguém além da Integrante 1 edita este arquivo.
 """
 
 # --- Q: 29 estados ---------------------------------------------------
@@ -70,16 +66,16 @@ TRANSICOES = {}
 
 
 def adicionar(estado, simbolos, destino):
-    """Registra δ(estado, s) = destino para cada s em 'simbolos'.
-    'simbolos' pode ser um conjunto/string de caracteres (ex.: LDU, "+-*/", "n").
-    TODOS os integrantes devem usar esta função para preencher a tabela."""
+    # Registra δ(estado, s) = destino para cada s em 'simbolos'.
+    # 'simbolos' pode ser um conjunto/string de caracteres (ex.: LDU, "+-*/", "n").
+    # TODOS os integrantes devem usar esta função para preencher a tabela.
     for s in simbolos:
         TRANSICOES[(estado, s)] = destino
 
 
 def delta(estado, simbolo):
-    """δ total: transição inexistente ou símbolo fora de Σ => q_erro.
-    O poço q_erro absorve todos os símbolos."""
+    # δ total: transição inexistente ou símbolo fora de Σ => q_erro.
+    # O poço q_erro absorve todos os símbolos.
     if estado == ERRO:
         return ERRO
     return TRANSICOES.get((estado, simbolo), ERRO)

@@ -1,7 +1,5 @@
 """
-ANALISADOR DA LINHA  -  RESPONSÁVEL: INTEGRANTE 4
-
-Percorre a linha inteira: ignora espaços, chama o motor (motor.ler_lexema)
+ANALISADOR DA LINHA  -  Percorre a linha inteira: ignora espaços, chama o motor (motor.ler_lexema)
 para cada lexema e para no primeiro erro léxico.
 """
 

@@ -1,7 +1,5 @@
 """
-SAÍDA FORMATADA  -  RESPONSÁVEL: INTEGRANTE 4
-
-Transforma tokens, caminhos e erros em texto para o usuário.
+SAÍDA FORMATADA  -  Transforma tokens, caminhos e erros em texto para o usuário.
 """
 
 SETA = " → "
