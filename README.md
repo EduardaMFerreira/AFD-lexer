@@ -41,10 +41,6 @@ GRUPO_TEMA16/
 
 ## Como executar
 ```bash
-# realizar testes de avaliação
-python testes/executar_testes.py
-python testes/varredura_restricoes.py
-
 cd src
 
 # uma linha pela linha de comando
@@ -60,6 +56,7 @@ python lexer.py --verificar
 ## Como rodar os testes
 ```bash
 python testes/executar_testes.py
+python testes/varredura_restricoes.py
 ```
 O script de testes deve adicionar `src/` ao caminho de importação e usar `processar(linha)` de `lexer.py`:
 ```python
@@ -68,20 +65,4 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from lexer import construir_afd, processar
 construir_afd()
 ```
-
-## Divisão de responsabilidades (um responsável por arquivo)
-
-| Integrante | Arquivos de código | Documento |
-|---|---|---|
-| 1. Maria Eduarda | `src/afd.py`, `src/lexer.py`, README e estrutura do repo | Definição Formal do AFD e `docs/diagrama.png` |
-| 2. Thaís | `src/reservadas_id_num.py` | Especificação da Linguagem e Expressões Regulares |
-| 3. Daniela | `src/op_delim.py`, `src/motor.py` | Introdução, Casos Críticos e revisão do diagrama |
-| 4. Leandra | `src/analisador.py`, `src/saida.py` | Implementação e Limitações/Decisões |
-| 5. Ana Clara | `testes/` | Testes e Resultados, Considerações Finais, PDF final |
-
-## Contratos entre os módulos
-- `motor.ler_lexema(linha, inicio)` devolve `(categoria, lexema, caminho)` ou `None`.
-- `analisador.analisar_linha(linha)` devolve `(tokens, erro)`; `erro` é `None` ou `(caractere, posicao)`, com posição a partir de 1.
-- `saida.formatar_saida(tokens, erro)` devolve a string final.
-- Para preencher a tabela δ, usar sempre `adicionar(estado, simbolos, destino)` de `afd.py`.
 
