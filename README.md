@@ -28,14 +28,12 @@ GRUPO_TEMA16/
 │   └── lexer.py                # monta o AFD e executa
 ├── testes/                     # 5 obrigatórias + 20 do grupo
 │   ├── entradas/               
-│   └── executar_testes.py
+|   ├── esperadas/              
+|   ├── executar_testes.py
+|   ├── gerar_casos.py            
+│   └── varredura_restricoes.py
 └── docs/
-    ├── diagrama.png
-    ├── secao_definicao_formal.md          
-    ├── secao_especificacao_er.md          
-    ├── secao_introducao_casos_criticos.md 
-    ├── secao_implementacao_limitacoes.md 
-    ├── secao_testes_resultados.md         
+    ├── diagrama.png        
     └── relatorio.pdf                      
 ```
 
@@ -57,12 +55,5 @@ python lexer.py --verificar
 ```bash
 python testes/executar_testes.py
 python testes/varredura_restricoes.py
-```
-O script de testes deve adicionar `src/` ao caminho de importação e usar `processar(linha)` de `lexer.py`:
-```python
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from lexer import construir_afd, processar
-construir_afd()
 ```
 
