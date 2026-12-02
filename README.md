@@ -16,7 +16,7 @@ Analisador léxico para uma mini-linguagem, baseado em um Autômato Finito Deter
 
 ## Estrutura
 ```
-GRUPO_TEMA16/
+AFD-lexer/
 ├── README.md
 ├── src/
 │   ├── afd.py                  # núcleo: Q, Σ, q0, F, poço, delta
